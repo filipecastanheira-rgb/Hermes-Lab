@@ -227,9 +227,9 @@ remembering to check manually.
 
 ## Before every push
 
-The repository is public, and the author's machine runs the project on the host system, not in a virtual
-machine, so any IP address or MAC address that reaches the repository is a real trace of the author's home
-network. The aim is to publish as few personal traces as possible.
+The repository is public, and the project runs directly on a physical machine, not in virtual machines, so any
+IP address or MAC address that reaches the repository is a real one. The aim is to publish as few personal
+traces as possible.
 
 `scripts/check-before-push.sh` is run before each push. It examines the lines about to be pushed (the
 commits ahead of the upstream branch, or a range given as an argument) for:
@@ -245,8 +245,8 @@ commits ahead of the upstream branch, or a range given as an argument) for:
 
 It prints commit hashes and the kind of match, not the matching lines. It does not cover text that OCR cannot
 read, merge commits, files that are not part of the lines being pushed, or history that is already published.
-History was deliberately not rewritten: a revoked token in two early screenshots and one private LAN address
-remain in earlier commits.
+History was deliberately not rewritten: an early screenshot with a revoked token, another with a user and
+machine name, and one private network address remain in earlier commits.
 
 The check can run by itself before each `git push`: copy `scripts/pre-push` to `.git/hooks/pre-push` and make
 it executable. A push is refused when the check fails, or when the script is missing, and
