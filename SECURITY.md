@@ -225,6 +225,29 @@ These tests run with `pytest tests/` (install `requirements-dev.txt` first) and 
 if any of these invariants ever regresses, rather than relying on the author
 remembering to check manually.
 
+## Before every push
+
+The repository is public, and the author's machine runs the project on the host system, not in a virtual
+machine, so any IP address or MAC address that reaches the repository is a real trace of the author's home
+network. The aim is to publish as few personal traces as possible.
+
+`scripts/check-before-push.sh` is run before each push. It examines the lines about to be pushed (the
+commits ahead of the upstream branch, or a range given as an argument) for:
+
+- values from a local list of the author's own addresses, subnets and MAC addresses; the list lives outside
+  the repository and is never committed;
+- MAC addresses, tokens in URLs, private keys, GitHub tokens and 64-character hexadecimal strings (the
+  format of a Hermes token), which fail the check;
+- private IPv4 addresses outside the documented tunnel network, which are reported as a warning;
+- images and PDFs that are added or changed: the text inside them is read with OCR and checked against the
+  same patterns. OCR can miss text, so each image is read five ways and the results are joined. An image it
+  cannot read is reported for a look by eye. OCR needs `tesseract` and ImageMagick.
+
+It prints commit hashes and the kind of match, not the matching lines. It does not cover text that OCR cannot
+read, merge commits, files that are not part of the lines being pushed, or history that is already published.
+History was deliberately not rewritten: a revoked token in two early screenshots and one private LAN address
+remain in earlier commits.
+
 ## Known limitations (accepted, not fixed)
 
 - TShark, Suricata, and Zeek cannot target a remote IP — they operate on a
