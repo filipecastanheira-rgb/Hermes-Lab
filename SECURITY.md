@@ -248,6 +248,11 @@ read, merge commits, files that are not part of the lines being pushed, or histo
 History was deliberately not rewritten: a revoked token in two early screenshots and one private LAN address
 remain in earlier commits.
 
+The check can run by itself before each `git push`: copy `scripts/pre-push` to `.git/hooks/pre-push` and make
+it executable. A push is refused when the check fails, or when the script is missing, and
+`git push --no-verify` skips it once, on purpose. Git does not version hooks, so this is a local step on each
+machine, and the hook is not there in a fresh clone.
+
 ## Known limitations (accepted, not fixed)
 
 - TShark, Suricata, and Zeek cannot target a remote IP — they operate on a
