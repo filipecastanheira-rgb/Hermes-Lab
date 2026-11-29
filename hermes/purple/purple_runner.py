@@ -49,6 +49,9 @@ from hermes.purple.purple_dashboard import PurpleDashboard
 from hermes.purple.purple_health import PurpleHealthCheck
 from hermes.purple.purple_watchdog import PurpleWatchdog
 from hermes.purple.guest_view import arrancar_se_configurado
+from hermes.purple.purple_config import INTERVALO_MAX, INTERVALO_MIN
+
+INTERVALO_HEARTBEAT_PADRAO = 5
 
 from hermes.utils.metrics import Metrics
 from hermes.core.event_store import apply_retention
@@ -144,8 +147,22 @@ class PurpleRunner:
 
         self._loop_principal()
 
+    def _intervalo_heartbeat(self, avisado):
+        """The interval for this turn, read from the config every time. A value the loop
+        cannot use falls back to the default, and that is reported once."""
+        valor = self.config.obter("intervalo_heartbeat")
+        if valor is None:
+            return INTERVALO_HEARTBEAT_PADRAO, avisado
+        if isinstance(valor, int) and not isinstance(valor, bool) and INTERVALO_MIN <= valor <= INTERVALO_MAX:
+            return valor, avisado
+        if not avisado:
+            self.logger.warn(
+                f"Invalid intervalo_heartbeat {valor!r}: using {INTERVALO_HEARTBEAT_PADRAO} seconds instead."
+            )
+        return INTERVALO_HEARTBEAT_PADRAO, True
+
     def _loop_principal(self):
-        intervalo_heartbeat = self.config.obter("intervalo_heartbeat") or 5
+        avisado = False
 
         while True:
             inicio = time.time()
@@ -188,4 +205,5 @@ class PurpleRunner:
             # (/run_tool), o Hermes despacha e gera um relatorio dessa
             # execucao especifica - nunca decide sozinho.
 
-            time.sleep(intervalo_heartbeat)
+            intervalo, avisado = self._intervalo_heartbeat(avisado)
+            time.sleep(intervalo)
