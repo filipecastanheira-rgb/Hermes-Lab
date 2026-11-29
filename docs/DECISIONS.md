@@ -28,7 +28,7 @@ Each entry records one decision: the context, what was decided, the alternatives
 
 **Decision.** The instance is reachable only through an encrypted WireGuard tunnel. There is no public SSH and no public model port, and the host firewall accepts SSH only on the tunnel interface.
 
-**Alternatives considered.** Public SSH was kept open only until the tunnel was proven, and was then closed. Other alternatives: not recorded.
+**Alternatives considered.** Public SSH was kept open only until the tunnel was proven, and was then closed. No other way of reaching the instance was considered. A tunnel was also the planned mechanism for a phone access, which was later dropped, and the two invited users had to configure their own side, so a mechanism that is both secure and simple to configure mattered; WireGuard is both. Using one mechanism for everyone is also less complex, and so safer, than a different way in for each user: an update or a change is made in one place, with less risk of forgetting one.
 
 **Consequences.** If the tunnel is down, there is no access to the instance except through the cloud provider's console, so the console login is kept working as a recovery path. The tunnel and firewall rules were verified to survive reboots.
 
@@ -38,7 +38,7 @@ Each entry records one decision: the context, what was decided, the alternatives
 
 **Decision.** Rootless Podman, image pinned by digest, all Linux capabilities dropped, no-new-privileges set, and the port bound to the tunnel address only. The container is started by a systemd Quadlet service at boot.
 
-**Alternatives considered.** Not recorded.
+**Alternatives considered.** No alternative was considered. Podman was already the container runtime chosen, and starting the service at boot means the operator has nothing to start by hand: typing `Hermes` is enough for everything to work. Simplicity was the aim.
 
 **Consequences.** The capability settings were checked from inside the container (all capability sets empty, no-new-privileges on), and the boot start was verified with a reboot test. One reboot does not rule out a race between the service and the tunnel interface at boot, so the service keeps a restart-on-failure policy as a safety net.
 
@@ -68,9 +68,9 @@ Each entry records one decision: the context, what was decided, the alternatives
 
 **Decision.** GRC moves to the last phase, so that it covers the whole project at v2.0.
 
-**Alternatives considered.** None recorded. The scope followed from the order of the phases.
+**Alternatives considered.** The original plan: a GRC phase over phase 1 only, as the second phase. It was moved to the end because a GRC phase done earlier would have left out the cloud instance and the access from outside. The project is a lab with a single owner, so ownership is the same in every phase.
 
-**Consequences.** The ISMS scope and asset inventory already drafted for v1.0 are kept as the "before" snapshot and will be extended to the new assets when the GRC phase starts.
+**Consequences.** The ISMS scope and asset inventory drafted for v1.0 are kept outside this repository, as the "before" snapshot, and will be extended to the new assets when the GRC phase starts.
 
 ## 8. Cloud-first AI with local fallback and an indicator (2026-11-15)
 
