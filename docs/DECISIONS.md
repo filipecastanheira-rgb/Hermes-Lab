@@ -70,8 +70,6 @@ Each entry records one decision: the context, what was decided, the alternatives
 
 **Alternatives considered.** The original plan: a GRC phase over phase 1 only, as the second phase. It was moved to the end because a GRC phase done earlier would have left out the cloud instance and the access from outside. The project is a lab with a single owner, so ownership is the same in every phase.
 
-**Consequences.** The ISMS scope and asset inventory drafted for v1.0 are kept outside this repository, as the "before" snapshot, and will be extended to the new assets when the GRC phase starts.
-
 ## 8. Cloud-first AI with local fallback and an indicator (2026-11-15)
 
 **Context.** Hermes can reach the cloud model through the tunnel (entry 6), but with the tunnel or the instance down, report generation had no other route. The operator also could not tell which model wrote a report, and the cloud model processes data outside the local machine (entry 5).
